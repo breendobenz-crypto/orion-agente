@@ -1,0 +1,832 @@
+[
+ {
+  "arquivo": "clip_4pDH9Ky3f7hc.m4a",
+  "duracao_s": 217,
+  "bpm": 188,
+  "brilho_hz": 1334,
+  "ritmo_onset": 1.69,
+  "banda_vocal": 0.2,
+  "graves": 0.77,
+  "dinamica": 0.71
+ },
+ {
+  "arquivo": "clip_4wLi5nwgQwfj.m4a",
+  "duracao_s": 210,
+  "bpm": 144,
+  "brilho_hz": 2031,
+  "ritmo_onset": 1.83,
+  "banda_vocal": 0.18,
+  "graves": 0.77,
+  "dinamica": 0.6
+ },
+ {
+  "arquivo": "clip_53ZRpOYt3w8Y.m4a",
+  "duracao_s": 159,
+  "bpm": 144,
+  "brilho_hz": 1490,
+  "ritmo_onset": 1.76,
+  "banda_vocal": 0.17,
+  "graves": 0.79,
+  "dinamica": 0.4
+ },
+ {
+  "arquivo": "clip_GlZvsIwm9Wx9.m4a",
+  "duracao_s": 269,
+  "bpm": 89,
+  "brilho_hz": 1706,
+  "ritmo_onset": 1.76,
+  "banda_vocal": 0.23,
+  "graves": 0.74,
+  "dinamica": 0.32
+ },
+ {
+  "arquivo": "clip_KdIvFmI75la3.m4a",
+  "duracao_s": 237,
+  "bpm": 78,
+  "brilho_hz": 1560,
+  "ritmo_onset": 1.44,
+  "banda_vocal": 0.59,
+  "graves": 0.37,
+  "dinamica": 0.72
+ },
+ {
+  "arquivo": "clip_Laa7PWb-1veK.m4a",
+  "duracao_s": 150,
+  "bpm": 104,
+  "brilho_hz": 1324,
+  "ritmo_onset": 1.3,
+  "banda_vocal": 0.11,
+  "graves": 0.86,
+  "dinamica": 0.55
+ },
+ {
+  "arquivo": "clip_QrbJdzCL-7SS.m4a",
+  "duracao_s": 344,
+  "bpm": 99,
+  "brilho_hz": 1516,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.13,
+  "graves": 0.84,
+  "dinamica": 0.53
+ },
+ {
+  "arquivo": "clip_SN6wfXqiqXy7.m4a",
+  "duracao_s": 151,
+  "bpm": 104,
+  "brilho_hz": 1333,
+  "ritmo_onset": 1.36,
+  "banda_vocal": 0.24,
+  "graves": 0.72,
+  "dinamica": 0.48
+ },
+ {
+  "arquivo": "clip_Z5etHDPcmINK.m4a",
+  "duracao_s": 174,
+  "bpm": 134,
+  "brilho_hz": 969,
+  "ritmo_onset": 1.14,
+  "banda_vocal": 0.38,
+  "graves": 0.53,
+  "dinamica": 0.52
+ },
+ {
+  "arquivo": "clip_hLsGNEq2IidA.m4a",
+  "duracao_s": 12,
+  "bpm": 144,
+  "brilho_hz": 1043,
+  "ritmo_onset": 1.39,
+  "banda_vocal": 0.12,
+  "graves": 0.78,
+  "dinamica": 0.19
+ },
+ {
+  "arquivo": "clip_v_ZuegFO8UA-.m4a",
+  "duracao_s": 344,
+  "bpm": 99,
+  "brilho_hz": 2251,
+  "ritmo_onset": 2.33,
+  "banda_vocal": 0.17,
+  "graves": 0.79,
+  "dinamica": 0.68
+ },
+ {
+  "arquivo": "insta_zemanel_fO5wDSAS.mp3",
+  "duracao_s": 32,
+  "bpm": 94,
+  "brilho_hz": 1599,
+  "ritmo_onset": 1.45,
+  "banda_vocal": 0.26,
+  "graves": 0.71,
+  "dinamica": 0.31
+ },
+ {
+  "arquivo": "snapgram_io_00dxkgzsmi5m.mp3",
+  "duracao_s": 211,
+  "bpm": 110,
+  "brilho_hz": 1730,
+  "ritmo_onset": 1.56,
+  "banda_vocal": 0.25,
+  "graves": 0.73,
+  "dinamica": 0.49
+ },
+ {
+  "arquivo": "snapgram_io_0gxryvpx32oe.mp3",
+  "duracao_s": 218,
+  "bpm": 125,
+  "brilho_hz": 1710,
+  "ritmo_onset": 1.95,
+  "banda_vocal": 0.38,
+  "graves": 0.56,
+  "dinamica": 0.36
+ },
+ {
+  "arquivo": "snapgram_io_0lt56w0gb07n.mp3",
+  "duracao_s": 276,
+  "bpm": 94,
+  "brilho_hz": 1809,
+  "ritmo_onset": 1.99,
+  "banda_vocal": 0.18,
+  "graves": 0.78,
+  "dinamica": 0.59
+ },
+ {
+  "arquivo": "snapgram_io_0ra6xeeqa6a6.mp3",
+  "duracao_s": 174,
+  "bpm": 110,
+  "brilho_hz": 1909,
+  "ritmo_onset": 2.23,
+  "banda_vocal": 0.13,
+  "graves": 0.82,
+  "dinamica": 0.56
+ },
+ {
+  "arquivo": "snapgram_io_1badkvlzia7b.mp3",
+  "duracao_s": 418,
+  "bpm": 134,
+  "brilho_hz": 1772,
+  "ritmo_onset": 2.1,
+  "banda_vocal": 0.51,
+  "graves": 0.45,
+  "dinamica": 0.46
+ },
+ {
+  "arquivo": "snapgram_io_1cgpcw90kgp6.mp3",
+  "duracao_s": 222,
+  "bpm": 99,
+  "brilho_hz": 1275,
+  "ritmo_onset": 1.77,
+  "banda_vocal": 0.24,
+  "graves": 0.67,
+  "dinamica": 0.53
+ },
+ {
+  "arquivo": "snapgram_io_1t43w4juxz66.mp3",
+  "duracao_s": 36,
+  "bpm": 134,
+  "brilho_hz": 1787,
+  "ritmo_onset": 1.24,
+  "banda_vocal": 0.25,
+  "graves": 0.72,
+  "dinamica": 0.45
+ },
+ {
+  "arquivo": "snapgram_io_1yc9j0xzb28r.mp3",
+  "duracao_s": 12,
+  "bpm": 117,
+  "brilho_hz": 1997,
+  "ritmo_onset": 1.9,
+  "banda_vocal": 0.31,
+  "graves": 0.64,
+  "dinamica": 0.45
+ },
+ {
+  "arquivo": "snapgram_io_3br2vlnqnn8n.mp3",
+  "duracao_s": 150,
+  "bpm": 110,
+  "brilho_hz": 1832,
+  "ritmo_onset": 1.46,
+  "banda_vocal": 0.14,
+  "graves": 0.84,
+  "dinamica": 0.45
+ },
+ {
+  "arquivo": "snapgram_io_4cecjch7k9dv.mp3",
+  "duracao_s": 173,
+  "bpm": 125,
+  "brilho_hz": 1560,
+  "ritmo_onset": 1.63,
+  "banda_vocal": 0.3,
+  "graves": 0.63,
+  "dinamica": 0.47
+ },
+ {
+  "arquivo": "snapgram_io_59xpjb8yeug9.mp3",
+  "duracao_s": 13,
+  "bpm": 188,
+  "brilho_hz": 1469,
+  "ritmo_onset": 1.73,
+  "banda_vocal": 0.18,
+  "graves": 0.76,
+  "dinamica": 0.34
+ },
+ {
+  "arquivo": "snapgram_io_6zczczx10w20.mp3",
+  "duracao_s": 135,
+  "bpm": 99,
+  "brilho_hz": 1562,
+  "ritmo_onset": 1.99,
+  "banda_vocal": 0.28,
+  "graves": 0.56,
+  "dinamica": 0.52
+ },
+ {
+  "arquivo": "snapgram_io_79ayynlqzjb3.mp3",
+  "duracao_s": 207,
+  "bpm": 134,
+  "brilho_hz": 1813,
+  "ritmo_onset": 1.94,
+  "banda_vocal": 0.46,
+  "graves": 0.46,
+  "dinamica": 0.27
+ },
+ {
+  "arquivo": "snapgram_io_7f5raamx9oee.mp3",
+  "duracao_s": 258,
+  "bpm": 125,
+  "brilho_hz": 1824,
+  "ritmo_onset": 1.79,
+  "banda_vocal": 0.36,
+  "graves": 0.57,
+  "dinamica": 0.48
+ },
+ {
+  "arquivo": "snapgram_io_7jbpioxngzdj.mp3",
+  "duracao_s": 82,
+  "bpm": 110,
+  "brilho_hz": 1796,
+  "ritmo_onset": 1.21,
+  "banda_vocal": 0.2,
+  "graves": 0.77,
+  "dinamica": 0.56
+ },
+ {
+  "arquivo": "snapgram_io_8nvcm4h0n1zv.mp3",
+  "duracao_s": 235,
+  "bpm": 125,
+  "brilho_hz": 2133,
+  "ritmo_onset": 1.66,
+  "banda_vocal": 0.19,
+  "graves": 0.76,
+  "dinamica": 0.57
+ },
+ {
+  "arquivo": "snapgram_io_92658o5c9tx9.mp3",
+  "duracao_s": 27,
+  "bpm": 134,
+  "brilho_hz": 2006,
+  "ritmo_onset": 1.58,
+  "banda_vocal": 0.27,
+  "graves": 0.69,
+  "dinamica": 0.4
+ },
+ {
+  "arquivo": "snapgram_io_956wjl29sndl.mp3",
+  "duracao_s": 25,
+  "bpm": 134,
+  "brilho_hz": 1768,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.66,
+  "graves": 0.28,
+  "dinamica": 0.38
+ },
+ {
+  "arquivo": "snapgram_io_9ylosu1jzln7.mp3",
+  "duracao_s": 13,
+  "bpm": 99,
+  "brilho_hz": 1778,
+  "ritmo_onset": 1.93,
+  "banda_vocal": 0.23,
+  "graves": 0.71,
+  "dinamica": 0.46
+ },
+ {
+  "arquivo": "snapgram_io_a8kiz3t9wxns.mp3",
+  "duracao_s": 159,
+  "bpm": 125,
+  "brilho_hz": 1974,
+  "ritmo_onset": 1.75,
+  "banda_vocal": 0.47,
+  "graves": 0.48,
+  "dinamica": 0.59
+ },
+ {
+  "arquivo": "snapgram_io_bjh06zyuvuye.mp3",
+  "duracao_s": 111,
+  "bpm": 144,
+  "brilho_hz": 1386,
+  "ritmo_onset": 1.39,
+  "banda_vocal": 0.24,
+  "graves": 0.72,
+  "dinamica": 0.39
+ },
+ {
+  "arquivo": "snapgram_io_ce8uzsfligq4.mp3",
+  "duracao_s": 210,
+  "bpm": 104,
+  "brilho_hz": 1252,
+  "ritmo_onset": 1.68,
+  "banda_vocal": 0.06,
+  "graves": 0.91,
+  "dinamica": 0.41
+ },
+ {
+  "arquivo": "snapgram_io_cgqh6lyhm23d.mp3",
+  "duracao_s": 157,
+  "bpm": 89,
+  "brilho_hz": 1953,
+  "ritmo_onset": 1.44,
+  "banda_vocal": 0.17,
+  "graves": 0.79,
+  "dinamica": 0.4
+ },
+ {
+  "arquivo": "snapgram_io_d0xate39uhcl.mp3",
+  "duracao_s": 165,
+  "bpm": 144,
+  "brilho_hz": 1421,
+  "ritmo_onset": 1.4,
+  "banda_vocal": 0.19,
+  "graves": 0.78,
+  "dinamica": 0.64
+ },
+ {
+  "arquivo": "snapgram_io_d96qhmy0ilbg.mp3",
+  "duracao_s": 226,
+  "bpm": 94,
+  "brilho_hz": 1332,
+  "ritmo_onset": 1.68,
+  "banda_vocal": 0.37,
+  "graves": 0.54,
+  "dinamica": 0.37
+ },
+ {
+  "arquivo": "snapgram_io_doflmff9uwgt.mp3",
+  "duracao_s": 238,
+  "bpm": 125,
+  "brilho_hz": 2126,
+  "ritmo_onset": 1.66,
+  "banda_vocal": 0.19,
+  "graves": 0.76,
+  "dinamica": 0.58
+ },
+ {
+  "arquivo": "snapgram_io_dqrhijw97tjj.mp3",
+  "duracao_s": 272,
+  "bpm": 94,
+  "brilho_hz": 1224,
+  "ritmo_onset": 1.58,
+  "banda_vocal": 0.21,
+  "graves": 0.76,
+  "dinamica": 0.38
+ },
+ {
+  "arquivo": "snapgram_io_dzzp44xlfg56.mp3",
+  "duracao_s": 124,
+  "bpm": 104,
+  "brilho_hz": 1683,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.28,
+  "graves": 0.7,
+  "dinamica": 0.53
+ },
+ {
+  "arquivo": "snapgram_io_e35dp6kwqv4r.mp3",
+  "duracao_s": 159,
+  "bpm": 170,
+  "brilho_hz": 1337,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.17,
+  "graves": 0.79,
+  "dinamica": 0.64
+ },
+ {
+  "arquivo": "snapgram_io_e5lk7ruxgn21.mp3",
+  "duracao_s": 165,
+  "bpm": 89,
+  "brilho_hz": 1803,
+  "ritmo_onset": 1.4,
+  "banda_vocal": 0.18,
+  "graves": 0.79,
+  "dinamica": 0.7
+ },
+ {
+  "arquivo": "snapgram_io_ejvjx79v933q.mp3",
+  "duracao_s": 225,
+  "bpm": 125,
+  "brilho_hz": 1423,
+  "ritmo_onset": 1.2,
+  "banda_vocal": 0.19,
+  "graves": 0.77,
+  "dinamica": 0.4
+ },
+ {
+  "arquivo": "snapgram_io_ekfawl0gtd6m.mp3",
+  "duracao_s": 255,
+  "bpm": 110,
+  "brilho_hz": 1651,
+  "ritmo_onset": 1.83,
+  "banda_vocal": 0.13,
+  "graves": 0.84,
+  "dinamica": 0.4
+ },
+ {
+  "arquivo": "snapgram_io_f20exjpw1qxm.mp3",
+  "duracao_s": 265,
+  "bpm": 104,
+  "brilho_hz": 995,
+  "ritmo_onset": 1.3,
+  "banda_vocal": 0.54,
+  "graves": 0.41,
+  "dinamica": 0.53
+ },
+ {
+  "arquivo": "snapgram_io_f41huj566qrd.mp3",
+  "duracao_s": 19,
+  "bpm": 134,
+  "brilho_hz": 1190,
+  "ritmo_onset": 1.62,
+  "banda_vocal": 0.26,
+  "graves": 0.72,
+  "dinamica": 0.83
+ },
+ {
+  "arquivo": "snapgram_io_fcr4nxcujxtv.mp3",
+  "duracao_s": 157,
+  "bpm": 156,
+  "brilho_hz": 2275,
+  "ritmo_onset": 1.74,
+  "banda_vocal": 0.16,
+  "graves": 0.79,
+  "dinamica": 0.36
+ },
+ {
+  "arquivo": "snapgram_io_ftuph4nv0p4d.mp3",
+  "duracao_s": 132,
+  "bpm": 110,
+  "brilho_hz": 1442,
+  "ritmo_onset": 1.82,
+  "banda_vocal": 0.09,
+  "graves": 0.88,
+  "dinamica": 0.51
+ },
+ {
+  "arquivo": "snapgram_io_garbhcunu4ah.mp3",
+  "duracao_s": 130,
+  "bpm": 134,
+  "brilho_hz": 1976,
+  "ritmo_onset": 1.54,
+  "banda_vocal": 0.22,
+  "graves": 0.73,
+  "dinamica": 0.57
+ },
+ {
+  "arquivo": "snapgram_io_gu1n24x04zek.mp3",
+  "duracao_s": 123,
+  "bpm": 94,
+  "brilho_hz": 1838,
+  "ritmo_onset": 2.04,
+  "banda_vocal": 0.24,
+  "graves": 0.74,
+  "dinamica": 0.51
+ },
+ {
+  "arquivo": "snapgram_io_hihaapsyzook.mp3",
+  "duracao_s": 162,
+  "bpm": 144,
+  "brilho_hz": 2062,
+  "ritmo_onset": 1.48,
+  "banda_vocal": 0.29,
+  "graves": 0.64,
+  "dinamica": 0.25
+ },
+ {
+  "arquivo": "snapgram_io_hrx3518nbak8.mp3",
+  "duracao_s": 334,
+  "bpm": 125,
+  "brilho_hz": 2464,
+  "ritmo_onset": 1.91,
+  "banda_vocal": 0.31,
+  "graves": 0.6,
+  "dinamica": 0.44
+ },
+ {
+  "arquivo": "snapgram_io_iz3sa29i4n7g.mp3",
+  "duracao_s": 19,
+  "bpm": 144,
+  "brilho_hz": 1978,
+  "ritmo_onset": 1.65,
+  "banda_vocal": 0.35,
+  "graves": 0.59,
+  "dinamica": 0.55
+ },
+ {
+  "arquivo": "snapgram_io_j7mzj8zu1czn.mp3",
+  "duracao_s": 202,
+  "bpm": 170,
+  "brilho_hz": 1916,
+  "ritmo_onset": 2.18,
+  "banda_vocal": 0.16,
+  "graves": 0.78,
+  "dinamica": 0.39
+ },
+ {
+  "arquivo": "snapgram_io_jib5e2mh1ys0.mp3",
+  "duracao_s": 223,
+  "bpm": 170,
+  "brilho_hz": 1969,
+  "ritmo_onset": 1.64,
+  "banda_vocal": 0.34,
+  "graves": 0.56,
+  "dinamica": 0.42
+ },
+ {
+  "arquivo": "snapgram_io_k9ah8hctphvq.mp3",
+  "duracao_s": 226,
+  "bpm": 125,
+  "brilho_hz": 1521,
+  "ritmo_onset": 1.48,
+  "banda_vocal": 0.08,
+  "graves": 0.91,
+  "dinamica": 0.24
+ },
+ {
+  "arquivo": "snapgram_io_kjoocinidibf.mp3",
+  "duracao_s": 188,
+  "bpm": 134,
+  "brilho_hz": 1335,
+  "ritmo_onset": 1.89,
+  "banda_vocal": 0.21,
+  "graves": 0.77,
+  "dinamica": 0.45
+ },
+ {
+  "arquivo": "snapgram_io_l2i9qftvcd38.mp3",
+  "duracao_s": 219,
+  "bpm": 89,
+  "brilho_hz": 1444,
+  "ritmo_onset": 2.37,
+  "banda_vocal": 0.16,
+  "graves": 0.82,
+  "dinamica": 0.54
+ },
+ {
+  "arquivo": "snapgram_io_ll1wv6owfbxn.mp3",
+  "duracao_s": 122,
+  "bpm": 134,
+  "brilho_hz": 2214,
+  "ritmo_onset": 1.59,
+  "banda_vocal": 0.31,
+  "graves": 0.65,
+  "dinamica": 0.62
+ },
+ {
+  "arquivo": "snapgram_io_ludu0tu280xt.mp3",
+  "duracao_s": 191,
+  "bpm": 110,
+  "brilho_hz": 2103,
+  "ritmo_onset": 1.68,
+  "banda_vocal": 0.31,
+  "graves": 0.6,
+  "dinamica": 0.26
+ },
+ {
+  "arquivo": "snapgram_io_lz5i3b6phfk4.mp3",
+  "duracao_s": 205,
+  "bpm": 144,
+  "brilho_hz": 1351,
+  "ritmo_onset": 2.11,
+  "banda_vocal": 0.07,
+  "graves": 0.92,
+  "dinamica": 0.41
+ },
+ {
+  "arquivo": "snapgram_io_m3rvbzkj4j3x.mp3",
+  "duracao_s": 239,
+  "bpm": 117,
+  "brilho_hz": 1834,
+  "ritmo_onset": 2.05,
+  "banda_vocal": 0.11,
+  "graves": 0.88,
+  "dinamica": 0.42
+ },
+ {
+  "arquivo": "snapgram_io_mlqy4m63bpga.mp3",
+  "duracao_s": 123,
+  "bpm": 94,
+  "brilho_hz": 1780,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.27,
+  "graves": 0.7,
+  "dinamica": 0.25
+ },
+ {
+  "arquivo": "snapgram_io_n8av2f7br7zs.mp3",
+  "duracao_s": 241,
+  "bpm": 188,
+  "brilho_hz": 1151,
+  "ritmo_onset": 1.63,
+  "banda_vocal": 0.08,
+  "graves": 0.91,
+  "dinamica": 0.33
+ },
+ {
+  "arquivo": "snapgram_io_n982xr5am8j3.mp3",
+  "duracao_s": 94,
+  "bpm": 104,
+  "brilho_hz": 1544,
+  "ritmo_onset": 1.81,
+  "banda_vocal": 0.15,
+  "graves": 0.83,
+  "dinamica": 0.57
+ },
+ {
+  "arquivo": "snapgram_io_o10l6ks8wl7h.mp3",
+  "duracao_s": 114,
+  "bpm": 104,
+  "brilho_hz": 1739,
+  "ritmo_onset": 1.45,
+  "banda_vocal": 0.19,
+  "graves": 0.79,
+  "dinamica": 0.39
+ },
+ {
+  "arquivo": "snapgram_io_ok72snpsjkn1.mp3",
+  "duracao_s": 225,
+  "bpm": 94,
+  "brilho_hz": 1890,
+  "ritmo_onset": 1.69,
+  "banda_vocal": 0.36,
+  "graves": 0.57,
+  "dinamica": 0.35
+ },
+ {
+  "arquivo": "snapgram_io_owy6km90o19n.mp3",
+  "duracao_s": 117,
+  "bpm": 188,
+  "brilho_hz": 1263,
+  "ritmo_onset": 1.73,
+  "banda_vocal": 0.33,
+  "graves": 0.6,
+  "dinamica": 0.53
+ },
+ {
+  "arquivo": "snapgram_io_p93jl35nj8lf.mp3",
+  "duracao_s": 73,
+  "bpm": 117,
+  "brilho_hz": 1671,
+  "ritmo_onset": 2.0,
+  "banda_vocal": 0.21,
+  "graves": 0.73,
+  "dinamica": 0.44
+ },
+ {
+  "arquivo": "snapgram_io_pdsisakcakvr.mp3",
+  "duracao_s": 153,
+  "bpm": 89,
+  "brilho_hz": 1861,
+  "ritmo_onset": 1.82,
+  "banda_vocal": 0.32,
+  "graves": 0.65,
+  "dinamica": 0.48
+ },
+ {
+  "arquivo": "snapgram_io_rs3dpdftgtav.mp3",
+  "duracao_s": 141,
+  "bpm": 94,
+  "brilho_hz": 1536,
+  "ritmo_onset": 1.29,
+  "banda_vocal": 0.24,
+  "graves": 0.73,
+  "dinamica": 0.58
+ },
+ {
+  "arquivo": "snapgram_io_ssn7wb45pon4.mp3",
+  "duracao_s": 143,
+  "bpm": 94,
+  "brilho_hz": 1885,
+  "ritmo_onset": 1.62,
+  "banda_vocal": 0.36,
+  "graves": 0.59,
+  "dinamica": 0.42
+ },
+ {
+  "arquivo": "snapgram_io_thigvkdco4of.mp3",
+  "duracao_s": 216,
+  "bpm": 144,
+  "brilho_hz": 1737,
+  "ritmo_onset": 1.94,
+  "banda_vocal": 0.2,
+  "graves": 0.78,
+  "dinamica": 0.47
+ },
+ {
+  "arquivo": "snapgram_io_tj9gu9imtx95.mp3",
+  "duracao_s": 123,
+  "bpm": 104,
+  "brilho_hz": 1490,
+  "ritmo_onset": 2.01,
+  "banda_vocal": 0.07,
+  "graves": 0.9,
+  "dinamica": 0.12
+ },
+ {
+  "arquivo": "snapgram_io_u95n1b22aymy.mp3",
+  "duracao_s": 213,
+  "bpm": 134,
+  "brilho_hz": 1858,
+  "ritmo_onset": 1.77,
+  "banda_vocal": 0.54,
+  "graves": 0.38,
+  "dinamica": 0.36
+ },
+ {
+  "arquivo": "snapgram_io_ung9syc5wi8f.mp3",
+  "duracao_s": 75,
+  "bpm": 99,
+  "brilho_hz": 2130,
+  "ritmo_onset": 1.67,
+  "banda_vocal": 0.18,
+  "graves": 0.77,
+  "dinamica": 0.38
+ },
+ {
+  "arquivo": "snapgram_io_v9wv3x0koy3c.mp3",
+  "duracao_s": 181,
+  "bpm": 110,
+  "brilho_hz": 1558,
+  "ritmo_onset": 1.77,
+  "banda_vocal": 0.07,
+  "graves": 0.92,
+  "dinamica": 0.5
+ },
+ {
+  "arquivo": "snapgram_io_vj6nov3ma2f4.mp3",
+  "duracao_s": 193,
+  "bpm": 99,
+  "brilho_hz": 1475,
+  "ritmo_onset": 1.97,
+  "banda_vocal": 0.15,
+  "graves": 0.82,
+  "dinamica": 0.57
+ },
+ {
+  "arquivo": "snapgram_io_wxuumidq7mfv.mp3",
+  "duracao_s": 14,
+  "bpm": 170,
+  "brilho_hz": 2292,
+  "ritmo_onset": 2.21,
+  "banda_vocal": 0.1,
+  "graves": 0.87,
+  "dinamica": 0.77
+ },
+ {
+  "arquivo": "snapgram_io_xoqv3k1lw4v6.mp3",
+  "duracao_s": 214,
+  "bpm": 82,
+  "brilho_hz": 1270,
+  "ritmo_onset": 1.48,
+  "banda_vocal": 0.36,
+  "graves": 0.61,
+  "dinamica": 0.55
+ },
+ {
+  "arquivo": "snapgram_io_y80toqb2j7jn.mp3",
+  "duracao_s": 110,
+  "bpm": 99,
+  "brilho_hz": 1806,
+  "ritmo_onset": 1.53,
+  "banda_vocal": 0.22,
+  "graves": 0.74,
+  "dinamica": 0.39
+ },
+ {
+  "arquivo": "snapgram_io_yknod1ayd53d.mp3",
+  "duracao_s": 15,
+  "bpm": 125,
+  "brilho_hz": 1709,
+  "ritmo_onset": 2.43,
+  "banda_vocal": 0.44,
+  "graves": 0.52,
+  "dinamica": 0.65
+ },
+ {
+  "arquivo": "snapgram_io_yylwbf8l0pvx.mp3",
+  "duracao_s": 112,
+  "bpm": 110,
+  "brilho_hz": 1900,
+  "ritmo_onset": 1.31,
+  "banda_vocal": 0.14,
+  "graves": 0.82,
+  "dinamica": 0.64
+ }
+]
