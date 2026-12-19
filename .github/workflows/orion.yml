@@ -1,0 +1,51 @@
+name: Agente ORION
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Teste: mixa mas NAO agenda no Buffer (1 = sim)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orion
+  cancel-in-progress: false
+
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Rodar o agente
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          DRIVE_MUSIC_FOLDER_ID: ${{ secrets.DRIVE_MUSIC_FOLDER_ID }}
+          DRIVE_VIDEOS_FOLDER_ID: ${{ secrets.DRIVE_VIDEOS_FOLDER_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python agent.py
+
+      - name: Salvar estado (videos ja processados)
+        run: |
+          git config user.name "orion-agent"
+          git config user.email "orion-agent@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "estado do agente" && git push)
