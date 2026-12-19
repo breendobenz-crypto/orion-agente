@@ -1,6 +1,0 @@
-{
-  "_comentario": "Hora cheia de cada dia (0=segunda ... 6=domingo), fuso de Brasilia. Um post por dia por canal.",
-  "instagram": {"0": 18, "1": 19, "2": 18, "3": 10, "4": 7, "5": 6, "6": 22},
-  "tiktok":    {"0": 9,  "1": 6,  "2": 6,  "3": 22, "4": 22, "5": 17, "6": 9},
-  "youtube":   {"0": 21, "1": 21, "2": 20, "3": 19, "4": 18, "5": 19, "6": 12}
-}
