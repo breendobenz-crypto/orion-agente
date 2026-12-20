@@ -16,11 +16,6 @@ concurrency:
   group: orion
   cancel-in-progress: false
 
-jobs:
-  agente:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
