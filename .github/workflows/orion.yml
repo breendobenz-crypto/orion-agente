@@ -16,6 +16,11 @@ concurrency:
   group: orion
   cancel-in-progress: false
 
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -37,8 +42,7 @@ concurrency:
           DRIVE_MUSIC_FOLDER_ID: ${{ secrets.DRIVE_MUSIC_FOLDER_ID }}
           DRIVE_VIDEOS_FOLDER_ID: ${{ secrets.DRIVE_VIDEOS_FOLDER_ID }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
-          
-       run: python agent.py
+        run: python agent.py
 
       - name: Salvar estado (videos ja processados)
         run: |
