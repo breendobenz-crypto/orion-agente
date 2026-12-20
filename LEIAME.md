@@ -3,7 +3,7 @@
 **O que faz (sozinho, a cada 30 minutos):**
 1. Vê se tem vídeo novo na pasta "Vídeos ORION" do Drive.
 2. Escolhe a música (entre as da pasta "Músicas ORION") e mixa por baixo da voz.
-3. O Claude escreve a legenda do Instagram, o texto do TikTok e título/descrição do YouTube.
+3. A IA escreve a legenda do Instagram, o texto do TikTok e título/descrição do YouTube. O "cérebro" é, em ordem: **Gemini** (chave grátis) > **Claude** (pago) > **regras prontas** (sem IA, custo zero). Se um falha, ele usa o próximo.
 4. Envia o vídeo ao Buffer e agenda nos 3 canais, no próximo horário livre da tabela (`horarios.json`).
 
 Se a fila do Buffer estiver cheia (limite de 10 posts do plano grátis), o vídeo espera e entra quando abrir espaço.
@@ -26,7 +26,8 @@ No repositório: **Settings > Secrets and variables > Actions > New repository s
 | Nome | De onde vem |
 |---|---|
 | `GOOGLE_API_KEY` | console.cloud.google.com > novo projeto > "APIs e serviços" > ativar **Google Drive API** > Credenciais > Criar chave de API |
-| `ANTHROPIC_API_KEY` | console.anthropic.com > API Keys (cobra centavos por vídeo) |
+| `GEMINI_API_KEY` *(opcional, grátis)* | aistudio.google.com/apikey > Criar chave de API |
+| `ANTHROPIC_API_KEY` *(opcional, pago)* | console.anthropic.com > API Keys (precisa de créditos) |
 | `BUFFER_API_KEY` | Buffer > Settings > API. Marque as permissões de posts **e de assets/upload** (leitura e escrita) |
 | `DRIVE_MUSIC_FOLDER_ID` | código da pasta Músicas ORION (passo 2) |
 
@@ -37,7 +38,11 @@ Aba **Actions > Agente ORION > Run workflow**, coloque `1` em "dry_run" e rode. 
 
 Depois disso é só jogar o vídeo na pasta do Drive.
 
+## Custo
+GitHub Actions, Drive, Buffer (plano grátis) e Gemini (plano grátis) não cobram nada nesse uso. Sem nenhuma chave de IA, o agente funciona do mesmo jeito com as regras prontas (música escolhida pelo catálogo e legendas de modelo).
+
 ## Ajustes
+- **Forçar um cérebro:** `PLANEJADOR` = `gemini`, `claude` ou `regras`.
 - **Horários:** edite `horarios.json` (hora cheia por dia da semana, 0 = segunda).
 - **Volume da música:** secret/variável `VOLUME_MUSICA` (padrão 0.75; maior = mais alta).
 - **Marca "conteúdo gerado por IA":** vem ligada. Para desligar, `CONTEUDO_IA` = `0`.

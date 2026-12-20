@@ -33,6 +33,9 @@ MUSIC_FOLDER = os.getenv("DRIVE_MUSIC_FOLDER_ID", "")
 BUFFER_API_KEY = os.getenv("BUFFER_API_KEY", "")
 BUFFER_ORG_ID = os.getenv("BUFFER_ORG_ID", "")
 MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+PLANEJADOR = os.getenv("PLANEJADOR", "auto").lower()  # auto | gemini | claude | regras
 MAX_AGENDADOS = int(os.getenv("MAX_AGENDADOS", "10"))  # limite do plano gratuito do Buffer
 MAX_VIDEOS_POR_EXECUCAO = int(os.getenv("MAX_VIDEOS_POR_EXECUCAO", "3"))
 VOLUME_MUSICA = float(os.getenv("VOLUME_MUSICA", "0.75"))
@@ -170,7 +173,7 @@ Responda SOMENTE com JSON valido, sem markdown, neste formato:
 {"musica": "...", "motivo": "...", "instagram_legenda": "...", "tiktok_titulo": "...", "youtube_titulo": "...", "youtube_descricao": "..."}"""
 
 
-def planejar(frames, dur, catalogo, recentes):
+def planejar_claude(frames, dur, catalogo, recentes):
     import anthropic
 
     content = []
@@ -188,6 +191,85 @@ def planejar(frames, dur, catalogo, recentes):
                                  messages=[{"role": "user", "content": content}])
     texto = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     return parse_json(texto)
+
+
+def _prompt_catalogo(dur, catalogo, recentes):
+    linhas = [f'{c["arquivo"]} | dur {c["duracao_s"]}s | bpm {c["bpm"]} | brilho {c["brilho_hz"]} | '
+              f'ritmo {c["ritmo_onset"]} | vocal {c["banda_vocal"]} | graves {c["graves"]} | dinamica {c["dinamica"]}'
+              for c in catalogo]
+    return (f"Duracao do video: {dur:.0f}s\nMusicas recentes (nao repetir): {', '.join(recentes) or 'nenhuma'}\n\n"
+            "Catalogo:\n" + "\n".join(linhas))
+
+
+def planejar_gemini(frames, dur, catalogo, recentes):
+    """Google Gemini (chave gratis do AI Studio)."""
+    parts = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(Path(f).read_bytes()).decode()}}
+             for f in frames]
+    parts.append({"text": _prompt_catalogo(dur, catalogo, recentes)})
+    body = {"systemInstruction": {"parts": [{"text": SISTEMA}]},
+            "contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}}
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    r = requests.post(url, params={"key": GEMINI_API_KEY}, json=body, timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini {r.status_code}: {r.text[:300]}")
+    cand = r.json()["candidates"][0]["content"]["parts"]
+    return parse_json("".join(p.get("text", "") for p in cand))
+
+
+LEGENDAS = [
+    ("A cidade parece calma. Mas quem tem plano ja esta pronto quando a hora chega. \U0001F303",
+     "ORION: pronto antes do movimento. \U0001F916"),
+    ("Ninguem adivinha o futuro. Quem tem disciplina nao precisa. \U0001F3AF",
+     "ORION: inteligencia de trading para XAUUSD. \U0001F916"),
+    ("Paciencia. Plano. Disciplina. \u23F3",
+     "Assim a ORION opera o ouro, sem pressa e sem emocao. \U0001F916"),
+]
+HASHTAGS = "#ORION #XAUUSD #Trading #Ouro #InteligenciaArtificial #Disciplina #TradingBrasil"
+AVISO = "Conteudo educativo. Nao e recomendacao de investimento."
+
+
+def planejar_regras(dur, catalogo, recentes):
+    """Sem IA: escolhe a musica pelo catalogo e usa legendas de modelo (custo zero)."""
+    import random
+
+    def nota(c):
+        n = 0.0
+        n -= max(c["banda_vocal"] - 0.12, 0) * 12          # evita faixas com vocal
+        n -= abs(c["bpm"] - 105) / 60                       # ritmo moderado
+        n -= max(c["ritmo_onset"] - 1.6, 0)                 # evita faixas muito agitadas
+        n += 0.5 if c["duracao_s"] >= dur else -1.0         # cobre o video inteiro
+        n -= 3.0 if c["arquivo"] in recentes else 0.0       # nao repete
+        return n
+    top = sorted(catalogo, key=nota, reverse=True)[:5]
+    escolhida = random.choice(top)
+    a, b = random.choice(LEGENDAS)
+    return {
+        "musica": escolhida["arquivo"],
+        "motivo": "escolha por regras (pouco vocal, ritmo moderado)",
+        "instagram_legenda": f"{a}\n\n{b}\n\nSalve e compartilhe com quem opera com plano.\n\n{HASHTAGS}\n\n{AVISO}",
+        "tiktok_titulo": f"{a} #ORION #XAUUSD #Trading #IA"[:150],
+        "youtube_titulo": "ORION | Inteligencia de trading para XAUUSD",
+        "youtube_descricao": f"{a}\n{b}\n\n{HASHTAGS} #Shorts\n\n{AVISO}",
+    }
+
+
+def planejar(frames, dur, catalogo, recentes):
+    """Escolhe o 'cerebro': Gemini (gratis) > Claude (pago) > regras. Se um falhar, cai no proximo."""
+    ordem = {"gemini": ["gemini"], "claude": ["claude"], "regras": []}.get(PLANEJADOR)
+    if ordem is None:  # auto
+        ordem = [n for n, ok in (("gemini", GEMINI_API_KEY), ("claude", os.getenv("ANTHROPIC_API_KEY"))) if ok]
+    for nome in ordem:
+        try:
+            plano = (planejar_gemini if nome == "gemini" else planejar_claude)(frames, dur, catalogo, recentes)
+            if plano["musica"] not in {c["arquivo"] for c in catalogo}:
+                raise ValueError(f"musica fora da biblioteca: {plano['musica']}")
+            log(f"planejador: {nome}")
+            return plano
+        except Exception as e:  # noqa: BLE001
+            log(f"AVISO: planejador {nome} falhou ({str(e)[:200]}). Tentando o proximo.")
+    log("planejador: regras (sem IA)")
+    return planejar_regras(dur, catalogo, recentes)
 
 
 def parse_json(texto):
@@ -410,7 +492,7 @@ def processar(video, canais, agendados, musicas_drive, catalogo, state, org, hor
 
 def main():
     for nome, val in [("GOOGLE_API_KEY", GOOGLE_API_KEY), ("DRIVE_MUSIC_FOLDER_ID", MUSIC_FOLDER),
-                      ("BUFFER_API_KEY", BUFFER_API_KEY), ("ANTHROPIC_API_KEY", os.getenv("ANTHROPIC_API_KEY"))]:
+                      ("BUFFER_API_KEY", BUFFER_API_KEY)]:
         if not val:
             sys.exit(f"Falta configurar: {nome}")
 
