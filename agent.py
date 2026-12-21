@@ -34,12 +34,13 @@ BUFFER_API_KEY = os.getenv("BUFFER_API_KEY", "")
 BUFFER_ORG_ID = os.getenv("BUFFER_ORG_ID", "")
 MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+SA_JSON = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "")  # opcional: permite mover videos para "Postados"
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 PLANEJADOR = os.getenv("PLANEJADOR", "auto").lower()  # auto | gemini | claude | regras
 MAX_AGENDADOS = int(os.getenv("MAX_AGENDADOS", "10"))  # limite do plano gratuito do Buffer
 MAX_VIDEOS_POR_EXECUCAO = int(os.getenv("MAX_VIDEOS_POR_EXECUCAO", "3"))
 VOLUME_MUSICA = float(os.getenv("VOLUME_MUSICA", "0.75"))
-CONTEUDO_IA = os.getenv("CONTEUDO_IA", "1") == "1"  # marca "gerado por IA" nas redes
+CONTEUDO_IA = os.getenv("CONTEUDO_IA", "0") == "1"  # 1 = marca "gerado por IA" nas redes (padrao: desligado)
 DRY_RUN = "--dry-run" in sys.argv or os.getenv("DRY_RUN") == "1"
 
 CANAIS = ["instagram", "tiktok", "youtube"]
@@ -102,6 +103,37 @@ def drive_download(file_id, dest):
         with open(dest, "wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
+
+
+def drive_token():
+    """Token de escrita via conta de servico (so usado para mover videos para 'Postados')."""
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(SA_JSON), scopes=["https://www.googleapis.com/auth/drive"])
+    creds.refresh(Request())
+    return creds.token
+
+
+def arquivar_video(video_id, itens_da_pasta):
+    """Move o video ja agendado para a subpasta 'Postados' (cria se nao existir)."""
+    if not SA_JSON:
+        return
+    h = {"Authorization": f"Bearer {drive_token()}"}
+    api = "https://www.googleapis.com/drive/v3/files"
+    pasta = next((f["id"] for f in itens_da_pasta
+                  if f["mimeType"] == "application/vnd.google-apps.folder" and f["name"].strip().lower() == "postados"), None)
+    if not pasta:
+        r = requests.post(api, headers=h, params={"supportsAllDrives": "true"}, timeout=60,
+                          json={"name": "Postados", "mimeType": "application/vnd.google-apps.folder",
+                                "parents": [VIDEOS_FOLDER]})
+        if r.status_code not in (200, 201):
+            raise RuntimeError(f"criar pasta Postados {r.status_code}: {r.text[:200]}")
+        pasta = r.json()["id"]
+    r = requests.patch(f"{api}/{video_id}", headers=h, timeout=60, json={},
+                       params={"addParents": pasta, "removeParents": VIDEOS_FOLDER, "supportsAllDrives": "true"})
+    if r.status_code != 200:
+        raise RuntimeError(f"mover video {r.status_code}: {r.text[:200]}")
 
 
 # --------------------------------------------------------------------------- ffmpeg
@@ -379,13 +411,14 @@ def buffer_upload(path, org):
 
 
 def metadata_canal(canal, plano):
-    ia = CONTEUDO_IA
+    # o campo isAiGenerated so e enviado quando CONTEUDO_IA=1; desligado, o agente nao marca nada
+    ia = {"isAiGenerated": True} if CONTEUDO_IA else {}
     if canal == "instagram":
-        return {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": ia}}
+        return {"instagram": {"type": "reel", "shouldShareToFeed": True, **ia}}
     if canal == "tiktok":
-        return {"tiktok": {"title": plano["tiktok_titulo"][:150], "isAiGenerated": ia}}
+        return {"tiktok": {"title": plano["tiktok_titulo"][:150], **ia}}
     return {"youtube": {"type": "short", "title": plano["youtube_titulo"][:100], "categoryId": "28",
-                        "privacy": "public", "madeForKids": False, "isAiGenerated": ia}}
+                        "privacy": "public", "madeForKids": False, **ia}}
 
 
 def texto_canal(canal, plano):
@@ -528,6 +561,12 @@ def main():
             agendados += criados
             if not DRY_RUN:
                 state["processados"][v["id"]] = {"nome": v["name"], "em": datetime.now(TZ).isoformat()}
+                try:
+                    arquivar_video(v["id"], todos)
+                    if SA_JSON:
+                        log("video movido para a pasta Postados")
+                except Exception as e:  # noqa: BLE001
+                    log(f"AVISO: nao consegui mover o video para Postados ({str(e)[:200]}). Segue sem mover.")
             feitos += 1
         except Exception as e:  # noqa: BLE001
             state["falhas"][v["id"]] = state["falhas"].get(v["id"], 0) + 1
